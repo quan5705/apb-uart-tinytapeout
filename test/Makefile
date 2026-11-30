@@ -6,7 +6,7 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = apb_regs.v apb_uart.v apb_uart_core.v baud_timing.v irq_ctrl.v rts_ctrl.v spi2apb.v sync_2ff.v tt_um_hust_apb_uart.v uart_rx.v uart_tx.v
 
 ifneq ($(GATES),yes)
 
