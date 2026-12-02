@@ -20,6 +20,8 @@ module apb_regs (
     localparam [11:0] TXDATA=12'h000, RXDATA=12'h004, CFG=12'h008,
                       CTRL=12'h00c, STAT=12'h010, BAUD=12'h014, IER=12'h018;
     reg [7:0] rx_data;
+    // Gom pwdata[31:16] vào unused_pwdata; mọi trường thanh ghi ghi được đều nằm trong 16 bit thấp.
+    wire unused_pwdata = &{1'b0, pwdata[31:16]};
     wire access = presetn && !reset_hold && psel && penable;
     assign soft_reset = access && pwrite && paddr == CTRL && pstrb[1] && pwdata[8];
     wire start_cmd = pstrb[0] && pwdata[0];

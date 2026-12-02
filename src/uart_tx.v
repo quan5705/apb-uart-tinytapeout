@@ -10,6 +10,8 @@ module uart_tx (
     reg [2:0] tx_state, tx_idx;
     reg [3:0] tx_phase;
     reg tx_parity, tx_second_stop;
+    // Ghi nhận cfg[6] (rx_dis) không dùng trong TX; cfg[5] (tx_dis) điều khiển việc tắt TX.
+    wire unused_cfg = &{1'b0, cfg[6]};
     wire [2:0] last_bit = 3'd4 + {1'b0,cfg[1:0]};
     assign tx_done = tx_state == IDLE;
     always @(posedge pclk or negedge presetn) begin

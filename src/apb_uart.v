@@ -9,6 +9,8 @@ module apb_uart (
     output wire tx, rts_n, irq
 );
     wire tx_done, rx_done, parity_err;
+    // Gom các cờ không đưa ra cổng APB vào unused_status; CPU đọc chúng qua thanh ghi STAT.
+    wire unused_status = &{1'b0, tx_done, rx_done, parity_err};
     apb_uart_core core (
         .pclk(pclk),
         .presetn(presetn),

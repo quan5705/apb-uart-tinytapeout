@@ -9,6 +9,8 @@ module tt_um_hust_apb_uart (
     wire [11:0] paddr;
     wire [3:0] pstrb;
     wire [31:0] prdata, pwdata;
+    // Gom ui_in[7:5], uio_in và ena vào unused_inputs; các chân này không tham gia chế độ UART hiện tại.
+    wire unused_inputs = &{1'b0, ui_in[7:5], uio_in, ena};
     assign uio_out = 8'd0;
     assign uio_oe = 8'd0;
     assign uo_out[7] = 1'b0;

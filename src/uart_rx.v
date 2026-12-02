@@ -11,6 +11,8 @@ module uart_rx (
     reg [2:0] rx_state, rx_idx;
     reg [3:0] rx_phase;
     reg rx_prev, rx_parity, rx_stop_bad, rx_second_stop;
+    // Ghi nhận cfg[5] (tx_dis) không dùng trong RX; cfg[6] (rx_dis) điều khiển việc tắt RX.
+    wire unused_cfg = &{1'b0, cfg[5]};
     wire [2:0] last_bit = 3'd4 + {1'b0,cfg[1:0]};
     wire rx_sample = tick && rx_phase == 4'd7;
     assign rx_busy = rx_state != IDLE && rx_state != START;

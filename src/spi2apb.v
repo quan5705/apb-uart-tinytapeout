@@ -13,6 +13,8 @@ module spi2apb (
     reg cs_meta, cs_sync, sclk_meta, sclk_sync, sclk_prev, mosi_meta, mosi_sync;
     reg [5:0] bit_count;
     reg [7:0] command_bits;
+    // Ghi nhận command_bits[7] không cần đọc; bit R/W đã được chốt từ command_bits[6] khi bit_count=7.
+    wire unused_command_bit = &{1'b0, command_bits[7]};
     reg cmd_error, apb_error, miso_bit;
     reg [31:0] response;
     reg [1:0] bus_state;
