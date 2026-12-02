@@ -17,6 +17,8 @@ jobs:
         uses: TinyTapeout/tt-gds-action@ttsky26d
         with:
           pdk: sky130A
+          tools-ref: 01145c35bd99e27b4b7499883aca2d238b9b8077
+          librelane-version: "3.0.14"
 
   precheck:
     needs: gds
