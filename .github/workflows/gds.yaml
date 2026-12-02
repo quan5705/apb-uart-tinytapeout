@@ -14,7 +14,7 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: ./.github/actions/sta06-gds
+        uses: ./.github/actions/sta08-gds
         with:
           pdk: sky130A
           tools-ref: 01145c35bd99e27b4b7499883aca2d238b9b8077
