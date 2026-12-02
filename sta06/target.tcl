@@ -19,5 +19,3 @@ foreach spec {
  puts "STA06 TARGET: $name $old -> $new; connections verified"
 }
 source $::env(SCRIPTS_DIR)/openroad/common/dpl.tcl
-source $::env(SCRIPTS_DIR)/openroad/common/grt.tcl
-estimate_parasitics -global_routing
