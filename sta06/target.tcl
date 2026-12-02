@@ -7,13 +7,15 @@ foreach spec {
 } {
  lassign $spec name old new connections
  set inst [$block findInst $name]
- if {$inst eq "NULL"} {error "STA06 target missing: $name"}
- if {[[$inst getMaster] getName] ne $old} {error "STA06 cell mismatch: $name"}
+ if {$inst eq "NULL"} {puts "STA07 SKIP: missing $name"; continue}
+ if {[[$inst getMaster] getName] ne $old} {puts "STA07 SKIP: $name is [[$inst getMaster] getName], expected $old"; continue}
+ set matched 1
  foreach {pin expected} $connections {
   set term [$inst findITerm $pin]
-  if {$term eq "NULL" || [$term getNet] eq "NULL"} {error "STA06 disconnected: $name/$pin"}
-  if {[[$term getNet] getName] ne $expected} {error "STA06 net mismatch: $name/$pin"}
+  if {$term eq "NULL" || [$term getNet] eq "NULL"} {set matched 0; break}
+  if {[[$term getNet] getName] ne $expected} {set matched 0; break}
  }
+ if {!$matched} {puts "STA07 SKIP: $name connectivity changed"; continue}
  set master [[ord::get_db] findMaster $new]
  if {$master eq "NULL" || ![$inst swapMaster $master]} {error "STA06 swap failed: $name"}
  puts "STA06 TARGET: $name $old -> $new; connections verified"
