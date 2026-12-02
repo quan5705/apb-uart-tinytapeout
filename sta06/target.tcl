@@ -12,7 +12,7 @@ foreach spec {
  foreach {pin expected} $connections {
   set term [$inst findITerm $pin]
   if {$term eq "NULL" || [$term getNet] eq "NULL"} {error "STA06 disconnected: $name/$pin"}
-  if {[string trimleft [[$term getNet] getName] {\}] ne $expected} {error "STA06 net mismatch: $name/$pin"}
+  if {[[$term getNet] getName] ne $expected} {error "STA06 net mismatch: $name/$pin"}
  }
  set master [[ord::get_db] findMaster $new]
  if {$master eq "NULL" || ![$inst swapMaster $master]} {error "STA06 swap failed: $name"}
