@@ -2,7 +2,7 @@
 set block [ord::get_db_block]
 set inst [$block findInst _0677_]
 if {$inst eq "NULL" || [[$inst getMaster] getName] ne "sky130_fd_sc_hd__nor2_2"} {error "STA08 target mismatch"}
-if {[[[$inst findITerm A] getNet] getName] ne {bridge.paddr[3]}} {error "STA08 connectivity mismatch A"}
+if {[[[$inst findITerm A] getNet] getName] ne {bridge.paddr\[3\]}} {error "STA08 connectivity mismatch A"}
 if {[[[$inst findITerm B] getNet] getName] ne "_0276_"} {error "STA08 connectivity mismatch B"}
 if {[[[$inst findITerm Y] getNet] getName] ne "_0277_"} {error "STA08 connectivity mismatch Y"}
 set master [[ord::get_db] findMaster sky130_fd_sc_hd__nor2_4]
