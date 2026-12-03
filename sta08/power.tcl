@@ -3,7 +3,7 @@ set protected {}
 foreach inst [[ord::get_db_block] getInsts] {
  set name [$inst getName]
  set cell [[$inst getMaster] getName]
- if {[regexp {__(.*buf|df|sd|dl)} $cell] || $name in {_0652_ _0677_}} {
+ if {[regexp {__(.*buf|df|sd|dl)} $cell] || $name in {_0652_ _0677_ _0885_}} {
   lappend protected $name
  }
 }
