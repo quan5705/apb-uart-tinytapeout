@@ -110,6 +110,7 @@ module apb_uart_core (
         .irq(irq)
     );
     rts_ctrl u_rts_ctrl (
+        .pclk(pclk),
         .presetn(presetn),
         .reset_hold(reset_hold),
         .rx_dis(cfg[6]),

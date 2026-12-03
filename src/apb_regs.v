@@ -22,6 +22,7 @@ module apb_regs (
     reg [7:0] rx_data;
     // Gom pwdata[31:16] vào unused_pwdata; mọi trường thanh ghi ghi được đều nằm trong 16 bit thấp.
     wire unused_pwdata = &{1'b0, pwdata[31:16]};
+    wire unused_pstrb = &{1'b0, pstrb[3:2]};
     wire access = presetn && !reset_hold && psel && penable;
     assign soft_reset = access && pwrite && paddr == CTRL && pstrb[1] && pwdata[8];
     wire start_cmd = pstrb[0] && pwdata[0];
@@ -39,7 +40,7 @@ module apb_regs (
     always @* begin
         error = 1'b0;
         case (paddr)
-            TXDATA: error = pwrite && (|pstrb) && !tx_done;
+            TXDATA: error = pwrite && pstrb[0] && !tx_done;
             RXDATA, STAT: error = pwrite;
             CTRL: error = pwrite && !soft_reset && start_cmd && !tx_done;
             CFG: error = pwrite && pstrb[0] && (!tx_done || rx_busy);
