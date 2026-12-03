@@ -1,3 +1,34 @@
-# Khong sua cell theo ten cu hoac uoc luong RC truoc khi flow tao global route.
-# Sua slew da thuc hien trong RepairDesignPostGRT bang bao cao cua lan hien tai.
-puts "STA10 TARGET: no stale-cell override; use current-run design repair"
+# Kiem tra ket noi truoc khi sua driver; dung neu netlist da doi.
+set block [ord::get_db_block]
+foreach {name port net} {_0810_ Y _0359_ _0706_ Y _0278_ _0877_ Y _0397_ fanout61 X net61} {
+ set inst [$block findInst $name]
+ if {$inst eq "NULL"} {error "STA11 missing instance $name"}
+ if {[[[$inst findITerm $port] getNet] getName] ne $net} {error "STA11 connectivity mismatch $name"}
+}
+# Tang drive NOR, giu nguyen ham logic va cac ket noi.
+foreach name {_0810_ _0706_} {
+ set inst [$block findInst $name]
+ set old [[$inst getMaster] getName]
+ if {$old ni {sky130_fd_sc_hd__nor2_1 sky130_fd_sc_hd__nor2_2}} {error "STA11 unexpected cell $name $old"}
+ set master [[ord::get_db] findMaster sky130_fd_sc_hd__nor2_4]
+ if {![$inst swapMaster $master]} {error "STA11 resize failed"}
+ puts "STA11 REPAIR: $name $old -> nor2_4"
+}
+# Them buffer sau driver de giam tai; giu nguyen delay cell fanout61.
+foreach {name port} {_0877_ Y fanout61 X} {
+ set inst [$block findInst $name]
+ set term [$inst findITerm $port]
+ set net [$term getNet]
+ set bufname sta11_buf${name}
+ set buf [odb::dbInst_create $block [[ord::get_db] findMaster sky130_fd_sc_hd__buf_4] $bufname]
+ set local [odb::dbNet_create $block ${bufname}_input]
+ $term disconnect
+ $term connect $local
+ [$buf findITerm A] connect $local
+ [$buf findITerm X] connect $net
+ lassign [$inst getLocation] x y
+ $buf setLocation $x $y
+ $buf setPlacementStatus PLACED
+ puts "STA11 REPAIR: insert $bufname after $name on [$net getName]"
+}
+source $::env(SCRIPTS_DIR)/openroad/common/dpl.tcl
