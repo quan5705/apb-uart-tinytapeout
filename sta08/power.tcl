@@ -27,7 +27,7 @@ foreach inst [$block getInsts] {
  set name [$inst getName]
  set cell [[$inst getMaster] getName]
  if {[regexp {__(.*buf|dlygate|df|sd|dl)} $cell] || [regexp {_(4|8|16)$} $cell] ||
-     $name in {_0810_ _0706_ _0877_ _0713_ _0944_ fanout61 fanout8 fanout58 fanout26 fanout18 fanout53 fanout60} ||
+     $name in {_0903_ _0932_ _0810_ _0706_ _0877_ _0713_ _0944_ fanout61 fanout8 fanout58 fanout26 fanout18 fanout53 fanout60} ||
      [string match sta11_buf* $name]} {dict set protected $name 1}
 }
 set changed_protection {}
