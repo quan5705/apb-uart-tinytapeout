@@ -31,5 +31,5 @@
     "sky130_fd_sc_hd__clkdlybuf4s25_1"
   ],
   "RUN_POST_GRT_RESIZER_TIMING": true,
-  "CTS_ROOT_BUFFER": "sky130_fd_sc_hd__clkbuf_1"
+  "CTS_ROOT_BUFFER": "sky130_fd_sc_hd__clkbuf_2"
 }
