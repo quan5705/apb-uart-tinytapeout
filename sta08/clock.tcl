@@ -1,6 +1,6 @@
 # Chia cac tai clock thanh nhom toi da 8 chan; giam fanout cua driver goc.
 set block [ord::get_db_block]
-set master [[ord::get_db] findMaster sky130_fd_sc_hd__clkbuf_4]
+set master [[ord::get_db] findMaster sky130_fd_sc_hd__clkbuf_8]
 if {$master eq "NULL"} {error "STA08: missing clock buffer"}
 set changed 0
 foreach net [$block getNets] {
