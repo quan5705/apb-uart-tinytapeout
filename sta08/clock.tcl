@@ -44,11 +44,11 @@ foreach net [$block getNets] {
 puts "STA08 CLOCK: inserted $changed branch buffers"
 
 # Doi muc lai cua 16 buffer trung gian, giu nguyen ket noi clock.
-set mid_master [[ord::get_db] findMaster sky130_fd_sc_hd__clkbuf_4]
+set mid_master [[ord::get_db] findMaster sky130_fd_sc_hd__clkbuf_2]
 if {$mid_master eq "NULL"} {error "STA16 missing master"}
 for {set i 0} {$i < 16} {incr i} {
  set mid [$block findInst clkbuf_4_${i}_0_clk]
  if {$mid eq "NULL" || [[$mid getMaster] getName] ne "sky130_fd_sc_hd__clkbuf_8"} {error "STA16 unexpected buffer $i"}
  if {![$mid swapMaster $mid_master]} {error "STA16 swap failed $i"}
 }
-puts "STA16 changed 16 intermediate buffers to drive 4"
+puts "STA16 changed 16 intermediate buffers to drive 2"
