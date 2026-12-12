@@ -38,7 +38,7 @@ dict for {name unused} $protected {
   lappend changed_protection $name
  }
 }
-puts "STA13 POWER: recover=15 protected=[dict size $protected]"
-repair_timing -recover_power 15 -setup_margin 1.0 -hold_margin 0.10 -verbose
+puts "STA13 POWER: recover=20 protected=[dict size $protected]"
+repair_timing -recover_power 20 -setup_margin 1.0 -hold_margin 0.10 -verbose
 # Chi bo co bao ve do khoi nay them; giu nguyen co dont_touch cua flow.
 foreach name $changed_protection {unset_dont_touch [get_cells $name]}
